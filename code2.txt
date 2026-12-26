@@ -1,0 +1,14 @@
+SELECT DISTINCT ON (doc_id)
+    doc_id, version, title
+FROM revisions
+WHERE tenant_id = $1
+  AND version = (
+      SELECT MAX(r2.version)
+      FROM revisions r2
+      WHERE r2.tenant_id = $1
+        AND r2.doc_id = revisions.doc_id
+  )
+  AND active = TRUE
+  AND ($2 IS NULL OR doc_id > $2)
+ORDER BY doc_id ASC
+LIMIT $3;

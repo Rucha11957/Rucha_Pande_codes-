@@ -1,0 +1,7 @@
+def update_document(doc_id):
+
+    for doc in documents:
+        if doc["doc_id"] == doc_id:
+            doc["active"] = False
+
+    print("Old document deactivated")

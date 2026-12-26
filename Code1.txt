@@ -1,0 +1,29 @@
+def latest_active(records):
+    latest = {}
+
+
+    for record in records:
+        doc_id = record["doc_id"]
+
+        if doc_id not in latest or record["version"] > latest[doc_id]["version"]:
+            latest[doc_id] = record
+
+    result = []
+
+    for doc_id, record in latest.items():
+        if record["active"]:
+            result.append((doc_id, record["version"], record["title"]))
+
+    result.sort()
+
+    return result
+
+records = [
+    {"doc_id": "B", "version": 2, "active": True, "title": "Beta 2"},
+    {"doc_id": "A", "version": 3, "active": False, "title": "Archived"},
+    {"doc_id": "B", "version": 1, "active": True, "title": "Beta 1"},
+    {"doc_id": "A", "version": 2, "active": True, "title": "Alpha"},
+    {"doc_id": "C", "version": 1, "active": True, "title": "Gamma"}
+]
+
+print(latest_active(records))
